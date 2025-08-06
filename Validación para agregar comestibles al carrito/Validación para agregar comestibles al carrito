@@ -1,0 +1,81 @@
+# Validación para agregar comestibles al carrito  
+**Endpoint:** `GET /api/v1/orders/:id`
+
+## Casos Positivos y Negativos
+
+### Caso #35: ID no existente - respuesta incorrecta  
+**Descripción:**  
+Se intenta agregar comestibles al carrito con un ID que no existe.
+
+**Resultado Esperado:**  
+- Código de respuesta: `404 Not Found`  
+- Mensaje de error presente  
+- El kit no se muestra
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hay mensaje de error  
+- Se muestra listado incorrectamente
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-11]
+
+---
+
+### Caso #36: ID no existente - respuesta correcta  
+**Descripción:**  
+Se intenta agregar comestibles al carrito con un ID que no existe.
+
+**Resultado Esperado:**  
+- Código de respuesta: `404 Not Found`  
+- Mensaje de error claro  
+- El kit no se muestra
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #37: Bearer Token no autorizado - respuesta incorrecta  
+**Descripción:**  
+Se intenta agregar comestibles al carrito con un Bearer Token no autorizado.
+
+**Resultado Esperado:**  
+- Código de respuesta: `401 Unauthorized`  
+- Mensaje de error  
+- No se muestra el kit
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hay mensaje de error  
+- Se muestra listado incorrectamente
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-12]
+
+---
+
+### Caso #38: Bearer Token no autorizado - respuesta correcta  
+**Descripción:**  
+Se intenta agregar comestibles al carrito con un Bearer Token no autorizado.
+
+**Resultado Esperado:**  
+- Código de respuesta: `401 Unauthorized`  
+- Mensaje de error presente  
+- No se muestra el kit
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #39: ID con números enteros válido  
+**Descripción:**  
+Se agrega comestibles al carrito usando un ID válido numérico.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra el listado exitosamente
+
+**Estado:** ✅ `PASSED`
+
+---

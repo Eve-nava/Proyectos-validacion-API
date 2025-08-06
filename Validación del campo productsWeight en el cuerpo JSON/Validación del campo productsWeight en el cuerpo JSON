@@ -1,0 +1,66 @@
+# Validación del campo `productsWeight` en el cuerpo JSON (Payload)  
+**Endpoint:** `POST /order-and-go/v1/delivery`
+
+## Casos Positivos y Negativos
+
+### Caso #31: `productsWeight` con información correcta  
+**Descripción:**  
+Los comestibles se agregan exitosamente cuando el campo `productsWeight` contiene un valor válido.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- No hay mensaje de error adicional en la respuesta
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #32: `productsWeight` acepta números enteros  
+**Descripción:**  
+El sistema acepta números enteros válidos en el campo `productsWeight`.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra el listado correctamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #33: `productsWeight` acepta letras latinas (incorrecto)  
+**Descripción:**  
+Se prueba con letras latinas en el campo `productsWeight`.
+
+**Resultado Esperado:**  
+- El sistema debe rechazar esta entrada  
+- Mostrar mensaje de error o código 400
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hubo mensaje de error  
+- Se muestra listado erróneo
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-09]
+
+---
+
+### Caso #34: `productsWeight` acepta números decimales (incorrecto)  
+**Descripción:**  
+Se prueba con números decimales en el campo `productsWeight`.
+
+**Resultado Esperado:**  
+- El sistema debe rechazar la entrada decimal  
+- Mostrar mensaje de error
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hubo mensaje de error  
+- Se muestra listado incorrecto
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-10]
+
+---

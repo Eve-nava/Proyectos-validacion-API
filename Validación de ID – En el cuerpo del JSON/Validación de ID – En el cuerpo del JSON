@@ -1,0 +1,88 @@
+# Validación de ID – En el cuerpo del JSON (Payload)  
+**Endpoint:** `POST /api/v1/kits/{id}/products`
+
+## ✅ Casos Positivos
+
+### Caso #6: ID correcto en el cuerpo JSON
+**Descripción:**  
+Los comestibles se agregan correctamente cuando se proporciona un ID válido en el cuerpo de la solicitud.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra el listado actualizado de productos
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #7: ID es un número entero en el cuerpo JSON
+**Descripción:**  
+El sistema permite agregar productos cuando el ID del kit en el JSON es un número entero.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra el listado correctamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+## ❌ Casos Negativos
+
+### Caso #8: ID con letras latinas en el cuerpo JSON
+**Descripción:**  
+Se intenta usar letras latinas como ID del kit dentro del JSON.
+
+**Resultado Esperado:**  
+- El sistema debe rechazar el campo ID  
+- Mostrar mensaje de error o código de error
+
+**Resultado Obtenido:**  
+- Código de respuesta: 200 OK ❌  
+- No se muestra ningún mensaje de error  
+- El listado se genera incorrectamente
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-04]
+
+---
+
+### Caso #9: ID como número decimal en el cuerpo JSON
+**Descripción:**  
+El usuario envía un número decimal como ID del kit dentro del cuerpo de la solicitud.
+
+**Resultado Esperado:**  
+- El sistema debería rechazar el formato inválido  
+- Mostrar mensaje de error
+
+**Resultado Obtenido:**  
+- Código de respuesta: 200 OK ❌  
+- No hubo mensaje de error  
+- Se muestra el listado incorrectamente
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-05]
+
+---
+
+### Caso #10: ID negativo en el cuerpo JSON
+**Descripción:**  
+El usuario intenta usar un número negativo como ID del kit en el payload.
+
+**Resultado Esperado:**  
+- El sistema debería rechazar el valor negativo  
+- Mostrar mensaje de error adecuado
+
+**Resultado Obtenido:**  
+- Código de respuesta: 200 OK ❌  
+- No hubo mensaje de error  
+- Se muestra el listado de forma incorrecta
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-06]
+
+---
+
+---

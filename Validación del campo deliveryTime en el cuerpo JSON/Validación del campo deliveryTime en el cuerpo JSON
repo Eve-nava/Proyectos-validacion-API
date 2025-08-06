@@ -1,0 +1,70 @@
+# Validación del campo `deliveryTime` en el cuerpo JSON (Payload)  
+**Endpoint:** `POST /api/v1/kits/{id}/products`
+
+## Casos Positivos y Negativos
+
+### Caso #21: `deliveryTime` con información correcta  
+**Descripción:**  
+Los comestibles se agregan exitosamente cuando el campo `deliveryTime` contiene un valor válido.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra el listado actualizado correctamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #22: Sin campo `deliveryTime` en el JSON  
+**Descripción:**  
+Los comestibles se agregan correctamente aunque no se incluya el campo `deliveryTime`.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra el listado exitosamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #23: JSON con solo `deliveryTime` asignado (por ejemplo, `8`)  
+**Descripción:**  
+El JSON contiene únicamente el campo `deliveryTime` con un valor numérico.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra listado correctamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #24: JSON con `deliveryTime` sin valor asignado  
+**Descripción:**  
+El campo `deliveryTime` está presente pero sin valor asignado.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request`  
+- El kit no se muestra  
+- Hay mensaje de error en la respuesta
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #25: `deliveryTime` como array vacío (`deliveryTime: []`)  
+**Descripción:**  
+El campo `deliveryTime` está definido como un array vacío.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- El listado se muestra correctamente
+
+**Estado:** ✅ `PASSED`
+
+---
+

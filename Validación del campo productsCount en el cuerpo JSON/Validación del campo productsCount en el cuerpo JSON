@@ -1,0 +1,74 @@
+# Validación del campo `productsCount` en el cuerpo JSON (Payload)  
+**Endpoint:** `POST /order-and-go/v1/delivery`
+
+## Casos Positivos y Negativos
+
+### Caso #26: `productsCount` con información correcta  
+**Descripción:**  
+Los comestibles se agregan exitosamente cuando el campo `productsCount` contiene un valor válido.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- No hay mensaje de error en la respuesta adicional  
+ 
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #27: `productsCount` acepta números enteros  
+**Descripción:**  
+El sistema acepta números enteros válidos en el campo `productsCount`.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra listado correctamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #28: `productsCount` como array incompleto  
+**Descripción:**  
+El cuerpo JSON contiene `"productsCount": [ {` incompleto o mal formado.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request`  
+- El kit no se muestra por información incorrecta  
+- Mensaje de error presente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #29: `productsCount` con solo clave sin valor (esperado 400)  
+**Descripción:**  
+El JSON contiene `"productsCount":` pero sin valor asignado.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request` (esperado)  
+- El kit no se muestra  
+- Mensaje de error en la respuesta
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hay mensaje de error  
+- Listado se muestra incorrectamente
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-08]
+---
+
+### Caso #30: `productsCount` con solo clave sin valor (en otro caso)  
+**Descripción:**  
+El JSON contiene `"productsCount":` sin valor asignado, probando otro caso.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request`  
+- El kit no se muestra  
+- Mensaje de error presente
+
+**Estado:** ✅ `PASSED`
+
+---

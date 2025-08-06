@@ -1,0 +1,103 @@
+# Validación del ID en la URL (endpoint `PUT /api/v1/orders/:id`)
+
+## Casos Positivos y Negativos
+
+### Caso #40: Solicitud con almacenes disponibles  
+**Descripción:**  
+Se realiza la solicitud para agregar comestibles al carrito cuando hay almacenes disponibles.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra el listado actualizado correctamente
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hay mensaje de error  
+- El listado no se muestra correctamente
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-13]
+
+---
+
+### Caso #41: ID correcto en la URL  
+**Descripción:**  
+Se agrega correctamente el kit cuando se proporciona un ID válido.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- El kit se muestra con el ID agregado
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #42: ID numérico entero en la URL  
+**Descripción:**  
+Se usa un ID entero válido para agregar comestibles.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- El kit se muestra con el ID agregado
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #43: ID con letra latina en la URL  
+**Descripción:**  
+Se usa una letra latina como ID en la URL.
+
+**Resultado Esperado:**  
+- El sistema debería rechazar la solicitud  
+- Mostrar mensaje de error
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hay mensaje de error  
+- El kit se muestra con ID inválido
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-14]
+
+---
+
+### Caso #44: ID con número decimal en la URL  
+**Descripción:**  
+Se usa un número decimal como ID en la URL.
+
+**Resultado Esperado:**  
+- El sistema debería rechazar la solicitud  
+- Mostrar mensaje de error
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hay mensaje de error  
+- El kit se muestra con ID inválido
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-15]
+
+---
+
+### Caso #45: ID con número negativo en la URL  
+**Descripción:**  
+Se usa un número negativo como ID en la URL.
+
+**Resultado Esperado:**  
+- El sistema debería rechazar la solicitud  
+- Mostrar mensaje de error
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hay mensaje de error  
+- El kit se muestra con ID inválido
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-16]
+
+---
+

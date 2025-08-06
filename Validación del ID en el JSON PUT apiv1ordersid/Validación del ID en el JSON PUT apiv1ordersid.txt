@@ -1,0 +1,75 @@
+# Validación del ID en el JSON (PUT /api/v1/orders/:id)
+
+## Casos Positivos y Negativos
+
+### Caso #46: Información correcta en el campo ID  
+**Descripción:**  
+Se agregan comestibles correctamente cuando el campo ID en el JSON tiene información válida.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra listado exitosamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #47: Número entero válido en el campo ID  
+**Descripción:**  
+Se agregan comestibles cuando el campo ID es un número entero válido.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Se muestra listado correctamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #48: ID con longitud de 3 números  
+**Descripción:**  
+Se prueba agregar con un ID de 3 dígitos.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Listado mostrado correctamente
+
+**Resultado Obtenido:**  
+- Código de respuesta: `200 OK` ❌  
+- No hay mensaje de error  
+- Listado no correcto
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-17])
+
+---
+
+### Caso #49: ID con longitud de 1 o 2 caracteres  
+**Descripción:**  
+Se agrega con IDs de 1 o 2 caracteres.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- Listado mostrado correctamente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #50: No se agrega con ID de producto único por kit con más de 30 productos  
+**Descripción:**  
+Intentar agregar un ID único por kit con más de 30 productos.
+
+**Resultado Esperado:**  
+- Código de respuesta: `404 Not Found`  
+- No se muestra el kit  
+- Mensaje de error en la respuesta
+
+**Estado:** ✅ `PASSED`
+
+---
+

@@ -1,0 +1,85 @@
+# Validación de ID – Endpoint `POST /api/v1/kits/{id}/products`
+
+## ✅ Casos Positivos
+
+### Caso #1: ID válido en la URL
+**Descripción:**  
+Los comestibles se agregan a un kit cuando la información correcta en el ID es proporcionada.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- El kit se muestra con el ID actualizado
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #2: ID es un número entero
+**Descripción:**  
+El sistema acepta un número entero como ID en la URL para agregar productos.
+
+**Resultado Esperado:**  
+- Código de respuesta: `200 OK`  
+- No hay mensaje de error  
+- El kit se muestra con el ID correspondiente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+## ❌ Casos Negativos
+
+### Caso #3: ID con letra latina
+**Descripción:**  
+El usuario intenta usar una letra como ID en la URL del endpoint.
+
+**Resultado Esperado:**  
+- El sistema debe rechazar la solicitud  
+- Mostrar un mensaje de error o código 400/422
+
+**Resultado Obtenido:**  
+- Código de respuesta: 200 OK ❌  
+- No hubo mensaje de error  
+- El kit se muestra incorrectamente
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-01]
+
+---
+
+### Caso #4: ID como número decimal
+**Descripción:**  
+El usuario usa un número decimal en lugar de un entero en la URL del endpoint.
+
+**Resultado Esperado:**  
+- El sistema debe rechazar el ID decimal  
+- Mostrar mensaje de error o código de error
+
+**Resultado Obtenido:**  
+- Código de respuesta: 200 OK ❌  
+- No hubo mensaje de error  
+- El kit se muestra con ID inválido
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-02]
+
+---
+
+### Caso #5: ID negativo
+**Descripción:**  
+Se intenta usar un número negativo como ID en la URL.
+
+**Resultado Esperado:**  
+- El sistema debe rechazar el ID negativo  
+- Mostrar mensaje de error o código 400/422
+
+**Resultado Obtenido:**  
+- Código de respuesta: 200 OK ❌  
+- No hubo mensaje de error  
+- El kit se muestra con ID inválido
+
+**Estado:** ❌ `FAILED`  
+[🔗 Ver bug report ENP2-03])
+
+---

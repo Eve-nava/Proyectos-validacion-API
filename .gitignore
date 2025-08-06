@@ -1,0 +1,20 @@
+# .gitignore para Validacion_API_EvelynNava
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos temporales de editores
+*.log
+*.tmp
+*.bak
+*.swp
+~*
+
+# Notepad backups
+*.old
+*.backup
+
+# Archivos ocultos de configuración personal
+*.vscode/
+*.idea/

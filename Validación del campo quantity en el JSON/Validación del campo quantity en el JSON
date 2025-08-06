@@ -1,0 +1,69 @@
+# Validación del campo `quantity` en el JSON (Payload)  
+**Endpoint:** `POST /api/v1/kits/{id}/products`
+
+## ❌ Casos Negativos
+
+### Caso #11: `quantity` como array vacío (`quantity: []`)
+**Descripción:**  
+Intentar agregar productos con el campo `quantity` como un array vacío.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request`  
+- El kit no se muestra debido a información incorrecta  
+- Mensaje de error claro en la respuesta
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #12: `quantity` como comillas vacías (`quantity: ""`)
+**Descripción:**  
+Se envía el campo `quantity` como cadena vacía.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request`  
+- El kit no se muestra  
+- Mensaje de error presente
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #13: Falta del campo `quantity` en el JSON
+**Descripción:**  
+Se envía el cuerpo JSON sin el campo `quantity`.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request`  
+- El kit no se muestra  
+- Mensaje de error en la respuesta
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #14: `quantity` como array con valores numéricos (`quantity: [3]`)
+**Descripción:**  
+Se envía `quantity` como un array con un número dentro.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request`  
+- El kit no se muestra  
+- Mensaje de error claro
+
+**Estado:** ✅ `PASSED`
+
+---
+
+### Caso #15: `quantity` como array de objetos con string (`quantity: [{"quantity": "1"}]`)
+**Descripción:**  
+Se envía `quantity` como array de objetos con valores tipo string.
+
+**Resultado Esperado:**  
+- Código de respuesta: `400 Bad Request`  
+- El kit no se muestra  
+- Mensaje de error presente
+
+**Estado:** ✅ `PASSED`
+
+---
